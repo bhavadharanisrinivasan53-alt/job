@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bhavadhrani Srinivasan – Web Developer Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #1a1a1a;
+    background: #eef2f6;
+    line-height: 1.55;
+  }
+  .page {
+    max-width: 860px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .sidebar {
+    background: #0f2d4a;
+    color: #e8eef4;
+    padding: 36px 22px;
+  }
+  .main {
+    background: #fff;
+    padding: 36px 30px;
+  }
+  .avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: #1e90d6;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 600; color: #fff;
+    margin: 0 auto 14px;
+    letter-spacing: 1px;
+  }
+  .name-block { text-align: center; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.13); margin-bottom: 22px; }
+  .name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: #fff; line-height: 1.3; }
+  .title-tag { font-size: 10.5px; color: #7ab3d4; text-transform: uppercase; letter-spacing: 1.4px; margin-top: 5px; }
+  .sidebar-section { margin-bottom: 22px; }
+  .sidebar-label {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.6px;
+    color: #7ab3d4; font-weight: 500; margin-bottom: 10px;
+    padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .contact-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 9px; font-size: 11.5px; color: #c5d5e2; word-break: break-word; }
+  .contact-icon { color: #7ab3d4; flex-shrink: 0; margin-top: 1px; }
+  .skill-chip {
+    display: inline-block;
+    background: rgba(122,179,212,0.15);
+    color: #c5d5e2;
+    border: 0.5px solid rgba(122,179,212,0.3);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    margin: 3px 3px 0 0;
+    line-height: 1.6;
+  }
+  .soft-item {
+    font-size: 11.5px; color: #c5d5e2;
+    padding: 4px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .soft-item::before {
+    content: ''; display: inline-block;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #7ab3d4; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 600; color: #0f2d4a;
+    margin-bottom: 14px; padding-bottom: 6px;
+    border-bottom: 2px solid #1e90d6;
+  }
+  .section { margin-bottom: 24px; }
+  .summary-text { font-size: 12.5px; color: #3a4a58; line-height: 1.7; }
+  .exp-card {
+    margin-bottom: 18px; padding-left: 16px;
+    border-left: 2px solid #d0e8f5; position: relative;
+  }
+  .exp-card::before {
+    content: ''; position: absolute;
+    left: -5px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%; background: #1e90d6;
+  }
+  .exp-role { font-weight: 500; font-size: 13px; color: #0f2d4a; }
+  .exp-org { font-size: 11.5px; color: #1e90d6; font-weight: 500; margin-bottom: 2px; }
+  .exp-meta { font-size: 11px; color: #7a8a96; margin-bottom: 8px; }
+  .exp-bullets { padding-left: 16px; }
+  .exp-bullets li { font-size: 12px; color: #3a4a58; margin-bottom: 5px; line-height: 1.55; }
+  .edu-card {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 11px 14px;
+    background: #f5f9fd;
+    border-radius: 8px;
+    border: 0.5px solid #d0e8f5;
+    margin-bottom: 8px;
+  }
+  .edu-degree { font-weight: 500; font-size: 12.5px; color: #0f2d4a; }
+  .edu-school { font-size: 11.5px; color: #5a7a8e; margin-top: 3px; }
+  .edu-year { font-size: 11px; color: #7ab3d4; font-weight: 500; white-space: nowrap; padding-top: 2px; }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-tag {
+    background: #f0f6fb; border: 0.5px solid #b5d4f4;
+    border-radius: 6px; padding: 4px 11px;
+    font-size: 11.5px; color: #185fa5;
+  }
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+  }
+  .page{
+    display: flex;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.sidebar{
+    width: 30%;
+}
+
+.main{
+    width: 70%;
+}
+@media screen and (max-width: 768px){
+
+    .page{
+        flex-direction: column;
+    }
+
+    .sidebar,
+    .main{
+        width: 100%;
+    }
+
+    .sidebar{
+        padding: 20px;
+    }
+
+    .main{
+        padding: 20px;
+    }
+
+    h1{
+        font-size: 24px;
+    }
+
+    h2{
+        font-size: 20px;
+    }
+
+    p, li{
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sidebar">
+    <div class="name-block">
+      <div class="avatar">BN</div>
+      <div class="name">Bhavadhrani<br>Srinivasan</div>
+      <div class="title-tag">Web Developer</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Contact</div>
+      <div class="contact-item">
+        <span class="contact-icon">✉</span>
+        bhavadharanisrinivasn53@gmail.com
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        Salem, Tamil Nadu, India
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Technical Skills</div>
+      <span class="skill-chip">HTML5</span>
+      <span class="skill-chip">CSS3</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">PHP</span>
+      <span class="skill-chip">MySQL</span>
+      <span class="skill-chip">Responsive Design</span>
+      <span class="skill-chip">Web Design</span>
+      <span class="skill-chip">UI/UX</span>
+      <span class="skill-chip">Canva</span>
+      <span class="skill-chip">MS Office</span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Competencies</div>
+      <div class="soft-item">Communication</div>
+      <div class="soft-item">Teamwork</div>
+      <div class="soft-item">Problem Solving</div>
+      <div class="soft-item">Leadership</div>
+      <div class="soft-item">Adaptability</div>
+      <div class="soft-item">Time Management</div>
+      <div class="soft-item">Creative Thinking</div>
+      <div class="soft-item">Quick Learner</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="section">
+      <div class="section-title">Professional Summary</div>
+      <p class="summary-text">
+        Motivated and detail-oriented Web Developer with hands-on experience in building responsive, user-friendly websites using HTML5, CSS3, JavaScript, PHP, and MySQL. Skilled in designing clean UI layouts and managing full-stack web functionality from front-end design to back-end database connectivity. Demonstrated ability to deliver working web applications through academic and internship projects. Eager to bring creative thinking, a fast learning curve, and strong technical foundations to a professional web development team.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Experience</div>
+
+      <div class="exp-card">
+        <div class="exp-role">Frontend Web Developer (Internship)</div>
+        <div class="exp-org">Internship Training Programme</div>
+        <div class="exp-meta">2024 · Frontend Development</div>
+        <ul class="exp-bullets">
+          <li>Developed and deployed <strong>responsive web pages</strong> for an attendance activation and management system, ensuring cross-browser compatibility and mobile-friendly layouts.</li>
+          <li>Designed intuitive <strong>UI components</strong> using HTML5 and CSS3, improving the user experience for end users navigating the attendance platform.</li>
+          <li>Collaborated in a team environment to implement front-end features, applying <strong>JavaScript</strong> for dynamic interactions and form validations.</li>
+          <li>Gained practical experience in <strong>UI/UX design principles</strong>, version control workflows, and agile-style task coordination.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">Full-Stack Web Developer (Academic Project)</div>
+        <div class="exp-org">Sowdweswrari College</div>
+        <div class="exp-meta">2023–2024 · Car Rental System Website</div>
+        <ul class="exp-bullets">
+          <li>Built a fully functional <strong>Car Rental System</strong> web application using HTML5, CSS3, JavaScript, PHP, and MySQL — covering user registration, booking management, and admin dashboard.</li>
+          <li>Designed and implemented a <strong>relational database schema</strong> in MySQL to handle rental records, user data, and booking transactions with efficient query performance.</li>
+          <li>Created <strong>responsive, user-friendly web pages</strong> with clean navigation and structured layouts suited for desktop and mobile users.</li>
+          <li>Applied <strong>server-side scripting with PHP</strong> to handle form submissions, session management, and dynamic content rendering.</li>
+          <li>Strengthened problem-solving skills by debugging cross-functional issues across the front-end and back-end layers of the application.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Bachelor of Computer Applications (BCA) / B.Sc. Computer Science</div>
+          <div class="edu-school">Sowdweswrari College, Salem, Tamil Nadu</div>
+        </div>
+        <div class="edu-year">2024</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Tools & Technologies</div>
+      <div class="tools-grid">
+        <span class="tool-tag">HTML5</span>
+        <span class="tool-tag">CSS3</span>
+        <span class="tool-tag">JavaScript (ES6)</span>
+        <span class="tool-tag">PHP</span>
+        <span class="tool-tag">MySQL</span>
+        <span class="tool-tag">Responsive Web Design</span>
+        <span class="tool-tag">UI/UX Design</span>
+        <span class="tool-tag">Canva</span>
+        <span class="tool-tag">MS Office</span>
+        <span class="tool-tag">Cross-browser Testing</span>
+        <span class="tool-tag">Database Connectivity</span>
+        <span class="tool-tag">Form Validation</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
